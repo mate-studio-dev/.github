@@ -25,6 +25,11 @@
   },
   "packageRules": [
     {
+      "description": "config:best-practices sets 3 days for npm in a packageRule, which wins over the top-level value. Our repos set minimumReleaseAge: 10080 in pnpm-workspace.yaml, so pnpm refuses anything younger than 7 days",
+      "matchDatasources": ["npm"],
+      "minimumReleaseAge": "7 days"
+    },
+    {
       "description": "Automerge non-major updates of stable packages. 0.x minors can break",
       "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
       "matchCurrentVersion": "!/^v?0\\./",
