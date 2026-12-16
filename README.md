@@ -19,6 +19,9 @@ Preset files for new project, especially the `.github` folder.
 Create or update the labels in a repo with `bin/sync-labels <repo>`.
 The script never deletes a label.
 
+New repos get their labels from the default list in the organization settings, under Repository > General.
+GitHub has no API for that list, so update it by hand when `labels.json` changes.
+
 Label names have no emojis. The color says what the label asks for:
 
 | Color | Meaning | Labels |
