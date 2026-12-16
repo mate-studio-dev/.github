@@ -15,7 +15,6 @@ jobs:
     name: Set type label
     # Renovate titles like "fix(deps): ..." are not bug fixes
     if: >-
-      github.event_name == 'pull_request' &&
       github.event.pull_request.user.type != 'Bot' &&
       (github.event.action == 'opened' || github.event.changes.title)
     runs-on: ubuntu-latest
@@ -50,19 +49,26 @@ jobs:
             gh api --silent "$LABELS_ENDPOINT" -f "labels[]=$label"
           fi
 
-  qa:
-    name: Remove QA label
+  cleanup:
+    name: Remove outdated labels
     if: >-
       github.event.review.state == 'approved' ||
       (github.event.action == 'closed' && github.event.pull_request.merged)
     runs-on: ubuntu-latest
     steps:
-      - name: Remove label
+      - name: Remove labels
         env:
-          LABEL: waiting for QA
+          MERGED: ${{ github.event.pull_request.merged }}
         run: |
-          encoded=$(jq -rn --arg label "$LABEL" '$label | @uri')
-          current=$(gh api "$LABELS_ENDPOINT" --jq '.[].name')
-          if grep -Fxq "$LABEL" <<< "$current"; then
-            gh api --silent -X DELETE "$LABELS_ENDPOINT/$encoded"
+          outdated=("waiting for QA")
+          if [[ $MERGED == true ]]; then
+            outdated+=("waiting for rework" "WIP" "on hold")
           fi
+
+          current=$(gh api "$LABELS_ENDPOINT" --jq '.[].name')
+          for label in "${outdated[@]}"; do
+            if grep -Fxq "$label" <<< "$current"; then
+              encoded=$(jq -rn --arg label "$label" '$label | @uri')
+              gh api --silent -X DELETE "$LABELS_ENDPOINT/$encoded"
+            fi
+          done

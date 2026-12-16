@@ -25,6 +25,11 @@
   },
   "packageRules": [
     {
+      "description": "config:best-practices pins reusable workflows to a commit. Our shared workflows stay on main, so a fix reaches every repo at once",
+      "matchPackageNames": ["mate-studio-dev/.github"],
+      "pinDigests": false
+    },
+    {
       "description": "config:best-practices sets 3 days for npm in a packageRule, which wins over the top-level value. Our repos set minimumReleaseAge: 10080 in pnpm-workspace.yaml, so pnpm refuses anything younger than 7 days",
       "matchDatasources": ["npm"],
       "minimumReleaseAge": "7 days"
