@@ -31,7 +31,7 @@ jobs:
             [[ $title =~ $prefix ]] || return 0
             case "${BASH_REMATCH[1]}" in
               feat) echo "feature" ;;
-              fix) echo "bug 🐛" ;;
+              fix) echo "bug" ;;
             esac
           }
 
@@ -59,7 +59,7 @@ jobs:
     steps:
       - name: Remove label
         env:
-          LABEL: waiting for QA ⌛
+          LABEL: waiting for QA
         run: |
           encoded=$(jq -rn --arg label "$LABEL" '$label | @uri')
           current=$(gh api "$LABELS_ENDPOINT" --jq '.[].name')
