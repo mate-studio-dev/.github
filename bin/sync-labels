@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Creates or updates the labels from labels.json. Never deletes a label.
+# Usage: bin/sync-labels mate-frontend mate-backend
+set -euo pipefail
+
+labels="$(dirname "$0")/../labels.json"
+
+for repo in "$@"; do
+  echo "$repo"
+  jq -r '.[] | [.name, .color, .description] | @tsv' "$labels" |
+    while IFS=$'\t' read -r name color description; do
+      gh label create "$name" --repo "mate-studio-dev/$repo" \
+        --color "$color" --description "$description" --force < /dev/null
+    done
+done

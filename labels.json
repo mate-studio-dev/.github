@@ -1,0 +1,15 @@
+[
+  { "name": "feature", "color": "0969DA", "description": "Set from the feat: title prefix" },
+  { "name": "bug", "color": "B60205", "description": "Set from the fix: title prefix" },
+  { "name": "security", "color": "B60205", "description": "Fixes a security vulnerability" },
+  { "name": "housekeeping", "color": "BFD4F2", "description": "Upkeep: refactoring, tooling, CI, developer experience, Claude config" },
+  { "name": "dependencies", "color": "BFD4F2", "description": "Updates a dependency file" },
+  { "name": "waiting for QA", "color": "FBCA04", "description": "Ready for review. Removed on approval or merge" },
+  { "name": "waiting for rework", "color": "D93F0B", "description": "Reviewed, changes needed" },
+  { "name": "+1", "color": "0E8A16", "description": "PR is approved" },
+  { "name": "Nearly +1", "color": "0E8A16", "description": "Approved with comments, no second review needed" },
+  { "name": "self approved", "color": "0E8A16", "description": "Merged without a review by someone else" },
+  { "name": "staging", "color": "8250DF", "description": "Merged into staging" },
+  { "name": "WIP", "color": "8C959F", "description": "Work in progress" },
+  { "name": "on hold", "color": "8C959F", "description": "Paused" }
+]

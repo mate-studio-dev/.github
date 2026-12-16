@@ -1,0 +1,74 @@
+name: PR labels
+
+on:
+  workflow_call:
+
+permissions:
+  pull-requests: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  LABELS_ENDPOINT: repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/labels
+
+jobs:
+  type:
+    name: Set type label
+    # Renovate titles like "fix(deps): ..." are not bug fixes
+    if: >-
+      github.event.pull_request.user.type != 'Bot' &&
+      (github.event.action == 'opened' || github.event.changes.title)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Match label to title prefix
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          PREVIOUS_TITLE: ${{ github.event.changes.title.from }}
+        run: |
+          type_label() {
+            local prefix='^([a-z]+)(\([^)]*\))?!?:'
+            local title="${1,,}"
+            [[ $title =~ $prefix ]] || return 0
+            case "${BASH_REMATCH[1]}" in
+              feat) echo "feature" ;;
+              fix) echo "bug" ;;
+            esac
+          }
+
+          label=$(type_label "$TITLE")
+          previous_label=$(type_label "$PREVIOUS_TITLE")
+
+          if [[ -n $previous_label && $previous_label != "$label" ]]; then
+            encoded=$(jq -rn --arg label "$previous_label" '$label | @uri')
+            current=$(gh api "$LABELS_ENDPOINT" --jq '.[].name')
+            if grep -Fxq "$previous_label" <<< "$current"; then
+              gh api --silent -X DELETE "$LABELS_ENDPOINT/$encoded"
+            fi
+          fi
+
+          if [[ -n $label ]]; then
+            gh api --silent "$LABELS_ENDPOINT" -f "labels[]=$label"
+          fi
+
+  cleanup:
+    name: Remove outdated labels
+    if: >-
+      github.event.review.state == 'approved' ||
+      (github.event.action == 'closed' && github.event.pull_request.merged)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Remove labels
+        env:
+          MERGED: ${{ github.event.pull_request.merged }}
+        run: |
+          outdated=("waiting for QA")
+          if [[ $MERGED == true ]]; then
+            outdated+=("waiting for rework" "WIP" "on hold")
+          fi
+
+          current=$(gh api "$LABELS_ENDPOINT" --jq '.[].name')
+          for label in "${outdated[@]}"; do
+            if grep -Fxq "$label" <<< "$current"; then
+              encoded=$(jq -rn --arg label "$label" '$label | @uri')
+              gh api --silent -X DELETE "$LABELS_ENDPOINT/$encoded"
+            fi
+          done
