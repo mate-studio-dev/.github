@@ -41,7 +41,7 @@ The `pr-labels.yml` workflow does two things:
 
 - It sets `feature` or `bug` from the `feat:` or `fix:` prefix in the PR title. It skips PRs from bots.
 - It removes `waiting for QA` when a PR is approved or merged.
-  On merge it also removes `waiting for rework`, `WIP` and `on hold`. The approval labels and `staging` stay.
+  On merge it also removes `waiting for rework`, `WIP`, `on hold` and `staging`. The approval labels stay.
 
 Add this file to a repo as `.github/workflows/pr-labels.yml`.
 It uses `pull_request_target`, because `pull_request` does not run on a PR with merge conflicts.
