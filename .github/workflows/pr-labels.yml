@@ -62,7 +62,7 @@ jobs:
         run: |
           outdated=("waiting for QA")
           if [[ $MERGED == true ]]; then
-            outdated+=("waiting for rework" "WIP" "on hold")
+            outdated+=("waiting for rework" "WIP" "on hold" "staging")
           fi
 
           current=$(gh api "$LABELS_ENDPOINT" --jq '.[].name')
