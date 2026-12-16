@@ -21,7 +21,7 @@
     "schedule": ["after 10pm on monday", "before 5am on tuesday"]
   },
   "vulnerabilityAlerts": {
-    "labels": ["security"]
+    "labels": ["dependencies", "security"]
   },
   "packageRules": [
     {
