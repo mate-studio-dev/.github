@@ -23,11 +23,11 @@ Label names have no emojis. The color says what the label asks for:
 
 | Color | Meaning | Labels |
 |---|---|---|
-| Blue `0969DA` | Product change | `feature`, `tracking` |
-| Light blue `BFD4F2` | Upkeep | `documentation`, `housekeeping`, `DX`, `claude agent ops`, `dependencies`, `github_actions` |
+| Blue `0969DA` | Product change | `feature` |
+| Light blue `BFD4F2` | Upkeep | `housekeeping`, `dependencies` |
 | Red `B60205` | Broken or unsafe | `bug`, `security` |
 | Yellow `FBCA04` | The reviewer acts next | `waiting for QA` |
-| Orange `D93F0B` | The author acts next | `waiting for rework`, `awaiting for author to respond` |
+| Orange `D93F0B` | The author acts next | `waiting for rework` |
 | Green `0E8A16` | Approved | `+1`, `Nearly +1`, `self approved` |
 | Purple `8250DF` | Deployed to staging | `staging` |
 | Gray `8C959F` | Not ready | `WIP`, `on hold` |
