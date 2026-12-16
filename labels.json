@@ -14,7 +14,7 @@
   { "name": "awaiting for author to respond", "color": "D93F0B", "description": "Reviewed with questions, waiting for the author's answer" },
   { "name": "+1", "color": "0E8A16", "description": "PR is approved" },
   { "name": "Nearly +1", "color": "0E8A16", "description": "Approved with comments, no second review needed" },
-  { "name": "self approved", "color": "C2E0C6", "description": "Merged without a review by someone else" },
+  { "name": "self approved", "color": "0E8A16", "description": "Merged without a review by someone else" },
   { "name": "staging", "color": "8250DF", "description": "Merged into staging" },
   { "name": "WIP", "color": "8C959F", "description": "Work in progress" },
   { "name": "on hold", "color": "8C959F", "description": "Paused" }

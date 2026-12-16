@@ -28,8 +28,7 @@ Label names have no emojis. The color says what the label asks for:
 | Red `B60205` | Broken or unsafe | `bug`, `security` |
 | Yellow `FBCA04` | The reviewer acts next | `waiting for QA` |
 | Orange `D93F0B` | The author acts next | `waiting for rework`, `awaiting for author to respond` |
-| Green `0E8A16` | Approved | `+1`, `Nearly +1` |
-| Light green `C2E0C6` | Merged without a second person | `self approved` |
+| Green `0E8A16` | Approved | `+1`, `Nearly +1`, `self approved` |
 | Purple `8250DF` | Deployed to staging | `staging` |
 | Gray `8C959F` | Not ready | `WIP`, `on hold` |
 
